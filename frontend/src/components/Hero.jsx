@@ -80,13 +80,23 @@ export default function Hero() {
           variants={itemVariants}
           className="flex flex-col sm:flex-row gap-4 justify-center"
         >
-          <button className="px-8 py-4 bg-gradient-to-r from-purple-500 to-purple-700 rounded-lg font-semibold hover:shadow-lg hover:shadow-purple-500/30 transition-all flex items-center justify-center gap-2 group">
+          <a
+            href="https://github.com/akshatjain1252/AI-Code-Reviewer"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-8 py-4 bg-gradient-to-r from-purple-500 to-purple-700 rounded-lg font-semibold hover:shadow-lg hover:shadow-purple-500/30 transition-all flex items-center justify-center gap-2 group"
+          >
             Explore Now
             <ArrowRight className="group-hover:translate-x-1 transition-transform" size={20} />
-          </button>
-          <button className="px-8 py-4 border border-purple-400/50 rounded-lg font-semibold hover:bg-purple-500/10 transition-all">
+          </a>
+          <a
+            href="https://github.com/akshatjain1252/AI-Code-Reviewer/blob/main/README.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-8 py-4 border border-purple-400/50 rounded-lg font-semibold hover:bg-purple-500/10 transition-all"
+          >
             View Documentation
-          </button>
+          </a>
         </motion.div>
       </motion.div>
 

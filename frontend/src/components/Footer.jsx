@@ -64,12 +64,12 @@ export default function Footer() {
             <h4 className="font-semibold text-white mb-4">Resources</h4>
             <ul className="space-y-2 text-sm text-gray-400">
               <li>
-                <a href="#" className="hover:text-accent transition-colors">
+                <a href="https://github.com/akshatjain1252/AI-Code-Reviewer/blob/main/README.md" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
                   Documentation
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-accent transition-colors">
+                <a href="https://github.com/akshatjain1252/AI-Code-Reviewer" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
                   GitHub Repository
                 </a>
               </li>
