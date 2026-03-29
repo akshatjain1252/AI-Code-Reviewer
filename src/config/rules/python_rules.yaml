@@ -1,0 +1,174 @@
+# Python Code Review Rules
+# Defines checks and thresholds for Python code analysis
+
+version: "1.0"
+language: python
+
+# Security Rules
+security:
+  - id: SEC001
+    name: hardcoded_secrets
+    description: "Detect hardcoded passwords, API keys, tokens"
+    severity: CRITICAL
+    patterns:
+      - "password\\s*=\\s*['\"][^'\"]+['\"]"
+      - "api_key\\s*=\\s*['\"][^'\"]+['\"]"
+      - "secret\\s*=\\s*['\"][^'\"]+['\"]"
+      - "token\\s*=\\s*['\"][^'\"]+['\"]"
+      - "AWS_ACCESS_KEY_ID\\s*=\\s*['\"][^'\"]+['\"]"
+    
+  - id: SEC002
+    name: sql_injection
+    description: "Detect potential SQL injection vulnerabilities"
+    severity: CRITICAL
+    patterns:
+      - "execute\\s*\\(.*%.*\\)"
+      - "execute\\s*\\(.*\\.format\\("
+      - "execute\\s*\\(.*f['\"]"
+      - "cursor\\.execute\\s*\\([^,]+\\+[^,]+"
+      
+  - id: SEC003
+    name: command_injection
+    description: "Detect potential command injection"
+    severity: CRITICAL
+    patterns:
+      - "os\\.system\\s*\\("
+      - "subprocess\\.call\\s*\\([^\\]]*shell\\s*=\\s*True"
+      - "subprocess\\.Popen\\s*\\([^\\]]*shell\\s*=\\s*True"
+      - "eval\\s*\\("
+      - "exec\\s*\\("
+      
+  - id: SEC004
+    name: unsafe_deserialization
+    description: "Detect unsafe pickle/yaml loading"
+    severity: HIGH
+    patterns:
+      - "pickle\\.loads?\\s*\\("
+      - "yaml\\.load\\s*\\([^)]*\\)(?!.*Loader)"
+      - "yaml\\.unsafe_load"
+      
+  - id: SEC005
+    name: weak_cryptography
+    description: "Detect weak cryptographic algorithms"
+    severity: HIGH
+    patterns:
+      - "md5\\s*\\("
+      - "sha1\\s*\\("
+      - "DES\\."
+      - "Blowfish\\."
+
+# Quality Rules  
+quality:
+  - id: QUA001
+    name: function_too_long
+    description: "Function exceeds maximum length"
+    severity: MEDIUM
+    threshold: 50
+    unit: lines
+    
+  - id: QUA002
+    name: high_complexity
+    description: "Function has high cyclomatic complexity"
+    severity: MEDIUM
+    threshold: 10
+    unit: complexity
+    
+  - id: QUA003
+    name: too_many_arguments
+    description: "Function has too many parameters"
+    severity: LOW
+    threshold: 5
+    unit: count
+    
+  - id: QUA004
+    name: deep_nesting
+    description: "Code has deep nesting levels"
+    severity: MEDIUM
+    threshold: 4
+    unit: depth
+    
+  - id: QUA005
+    name: duplicate_code
+    description: "Duplicate code blocks detected"
+    severity: MEDIUM
+    threshold: 10
+    unit: lines
+
+# Best Practices Rules
+best_practices:
+  - id: BP001
+    name: missing_docstring
+    description: "Public function/class missing docstring"
+    severity: LOW
+    applies_to:
+      - functions
+      - classes
+      - modules
+      
+  - id: BP002
+    name: missing_type_hints
+    description: "Function missing type annotations"
+    severity: LOW
+    applies_to:
+      - function_args
+      - return_types
+      
+  - id: BP003
+    name: bare_except
+    description: "Bare except clause catches all exceptions"
+    severity: MEDIUM
+    patterns:
+      - "except\\s*:"
+      
+  - id: BP004
+    name: mutable_default_arg
+    description: "Mutable default argument in function"
+    severity: MEDIUM
+    patterns:
+      - "def\\s+\\w+\\s*\\([^)]*=\\s*\\[\\]"
+      - "def\\s+\\w+\\s*\\([^)]*=\\s*\\{\\}"
+      
+  - id: BP005
+    name: global_variable
+    description: "Use of global variables"
+    severity: LOW
+    patterns:
+      - "^global\\s+"
+      
+  - id: BP006
+    name: todo_fixme
+    description: "TODO or FIXME comments in code"
+    severity: LOW
+    patterns:
+      - "#.*TODO"
+      - "#.*FIXME"
+      - "#.*HACK"
+      - "#.*XXX"
+
+# Maintainability Rules
+maintainability:
+  - id: MNT001
+    name: unused_imports
+    description: "Imported module not used"
+    severity: LOW
+    
+  - id: MNT002
+    name: unused_variables
+    description: "Variable defined but not used"
+    severity: LOW
+    
+  - id: MNT003
+    name: magic_numbers
+    description: "Magic numbers in code without constants"
+    severity: LOW
+    patterns:
+      - "(?<!\\w)\\d{3,}(?!\\w)"
+      
+  - id: MNT004
+    name: inconsistent_naming
+    description: "Variable/function naming doesn't follow conventions"
+    severity: LOW
+    conventions:
+      - snake_case for functions and variables
+      - PascalCase for classes
+      - UPPER_CASE for constants

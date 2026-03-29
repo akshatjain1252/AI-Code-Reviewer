@@ -1,0 +1,230 @@
+# Security Rules - Language Agnostic
+# Defines universal security checks for all languages
+
+version: "1.0"
+type: security
+
+# Secret Detection Patterns
+secrets:
+  - id: SECRET001
+    name: aws_access_key
+    description: "AWS Access Key ID"
+    severity: CRITICAL
+    pattern: "AKIA[0-9A-Z]{16}"
+    
+  - id: SECRET002
+    name: aws_secret_key
+    description: "AWS Secret Access Key"
+    severity: CRITICAL
+    pattern: "[A-Za-z0-9/+=]{40}"
+    context: "aws|amazon|s3"
+    
+  - id: SECRET003
+    name: github_token
+    description: "GitHub Personal Access Token"
+    severity: CRITICAL
+    patterns:
+      - "ghp_[a-zA-Z0-9]{36}"
+      - "github_pat_[a-zA-Z0-9]{22}_[a-zA-Z0-9]{59}"
+      
+  - id: SECRET004
+    name: generic_api_key
+    description: "Generic API Key"
+    severity: HIGH
+    patterns:
+      - "api[_-]?key['\"]?\\s*[=:]\\s*['\"][a-zA-Z0-9]{16,}"
+      - "apikey['\"]?\\s*[=:]\\s*['\"][a-zA-Z0-9]{16,}"
+      
+  - id: SECRET005
+    name: private_key
+    description: "Private Key"
+    severity: CRITICAL
+    patterns:
+      - "-----BEGIN (RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----"
+      - "-----BEGIN PGP PRIVATE KEY BLOCK-----"
+      
+  - id: SECRET006
+    name: jwt_token
+    description: "JWT Token"
+    severity: HIGH
+    pattern: "eyJ[a-zA-Z0-9_-]*\\.[a-zA-Z0-9_-]*\\.[a-zA-Z0-9_-]*"
+    
+  - id: SECRET007
+    name: slack_webhook
+    description: "Slack Webhook URL"
+    severity: HIGH
+    pattern: "https://hooks\\.slack\\.com/services/T[a-zA-Z0-9_]+/B[a-zA-Z0-9_]+/[a-zA-Z0-9_]+"
+    
+  - id: SECRET008
+    name: google_api_key
+    description: "Google API Key"
+    severity: HIGH
+    pattern: "AIza[0-9A-Za-z\\-_]{35}"
+    
+  - id: SECRET009
+    name: stripe_key
+    description: "Stripe API Key"
+    severity: CRITICAL
+    patterns:
+      - "sk_live_[0-9a-zA-Z]{24,}"
+      - "rk_live_[0-9a-zA-Z]{24,}"
+
+# OWASP Top 10 Checks
+owasp:
+  - id: OW001
+    name: injection
+    description: "Injection vulnerabilities (SQL, NoSQL, OS, LDAP)"
+    severity: CRITICAL
+    category: "A03:2021"
+    
+  - id: OW002
+    name: broken_auth
+    description: "Broken Authentication"
+    severity: CRITICAL
+    category: "A07:2021"
+    indicators:
+      - "hardcoded credentials"
+      - "weak password validation"
+      - "session fixation"
+      
+  - id: OW003
+    name: sensitive_data_exposure
+    description: "Sensitive Data Exposure"
+    severity: HIGH
+    category: "A02:2021"
+    indicators:
+      - "unencrypted sensitive data"
+      - "weak encryption algorithms"
+      - "exposed PII"
+      
+  - id: OW004
+    name: xxe
+    description: "XML External Entities"
+    severity: HIGH
+    category: "A05:2021"
+    patterns:
+      - "XMLParser\\s*\\("
+      - "etree\\.parse\\s*\\("
+      - "xml\\.sax"
+      
+  - id: OW005
+    name: broken_access_control
+    description: "Broken Access Control"
+    severity: HIGH
+    category: "A01:2021"
+    indicators:
+      - "missing authorization checks"
+      - "IDOR vulnerabilities"
+      - "privilege escalation"
+      
+  - id: OW006
+    name: security_misconfiguration
+    description: "Security Misconfiguration"
+    severity: MEDIUM
+    category: "A05:2021"
+    patterns:
+      - "DEBUG\\s*=\\s*True"
+      - "debug\\s*:\\s*true"
+      - "CORS\\s*\\*"
+      
+  - id: OW007
+    name: xss
+    description: "Cross-Site Scripting"
+    severity: HIGH
+    category: "A03:2021"
+    indicators:
+      - "unsanitized user input"
+      - "innerHTML usage"
+      - "document.write"
+      
+  - id: OW008
+    name: insecure_deserialization
+    description: "Insecure Deserialization"
+    severity: CRITICAL
+    category: "A08:2021"
+    patterns:
+      - "pickle\\.loads"
+      - "yaml\\.load(?!.*Loader)"
+      - "unserialize"
+      
+  - id: OW009
+    name: vulnerable_components
+    description: "Using Components with Known Vulnerabilities"
+    severity: HIGH
+    category: "A06:2021"
+    check: dependency_scan
+    
+  - id: OW010
+    name: insufficient_logging
+    description: "Insufficient Logging & Monitoring"
+    severity: MEDIUM
+    category: "A09:2021"
+    indicators:
+      - "missing error logging"
+      - "no security event logging"
+
+# Dangerous Functions
+dangerous_functions:
+  python:
+    - name: eval
+      severity: CRITICAL
+      description: "Arbitrary code execution"
+    - name: exec
+      severity: CRITICAL
+      description: "Arbitrary code execution"
+    - name: compile
+      severity: HIGH
+      description: "Can execute arbitrary code"
+    - name: __import__
+      severity: MEDIUM
+      description: "Dynamic import can be dangerous"
+      
+  javascript:
+    - name: eval
+      severity: CRITICAL
+      description: "Arbitrary code execution"
+    - name: Function
+      severity: CRITICAL
+      description: "Dynamic function creation"
+    - name: setTimeout
+      severity: MEDIUM
+      description: "Can execute strings as code"
+      context: "string argument"
+    - name: setInterval
+      severity: MEDIUM
+      description: "Can execute strings as code"
+      context: "string argument"
+      
+  java:
+    - name: Runtime.exec
+      severity: HIGH
+      description: "OS command execution"
+    - name: ProcessBuilder
+      severity: HIGH
+      description: "OS command execution"
+    - name: ScriptEngine.eval
+      severity: CRITICAL
+      description: "Arbitrary code execution"
+
+# File Extension Security
+file_types:
+  sensitive:
+    - ".env"
+    - ".pem"
+    - ".key"
+    - ".p12"
+    - ".pfx"
+    - ".jks"
+    - ".keystore"
+    - ".htpasswd"
+    - ".pgpass"
+    - ".netrc"
+    
+  config:
+    - ".yaml"
+    - ".yml"
+    - ".json"
+    - ".xml"
+    - ".ini"
+    - ".conf"
+    - ".config"

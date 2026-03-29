@@ -1,0 +1,115 @@
+# Git ignore for AI PR Reviewer
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Logs
+*.log
+logs/
+
+# Temp files
+*.tmp
+*.temp
+.cache/
+tmp/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+cloned_repos/
+temp_analysis/
+reports/
+*.report.md
+*.report.json
+
+# Security & Credentials (CRITICAL)
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+aws_credentials
+.aws/
+.ssh/
+*.keystore
+JWT_SECRET*
+
+# API Keys & Tokens
+GITHUB_TOKEN*
+API_KEY*
+SECRET_KEY*
+private_key*
+access_token*
+refresh_token*
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.postgresql
+
+# Frontend build
+frontend/out/
+frontend/.next/
+frontend/node_modules/
+frontend/dist/
+
+# Installation artifacts
+install/
+installers/
+
+# Cisco proprietary (adjust paths as needed)
+**/INTERNAL/**
+**/*.cisco
+**/*.confidential
+**/confidential/

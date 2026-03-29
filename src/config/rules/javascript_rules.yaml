@@ -1,0 +1,177 @@
+# JavaScript/TypeScript Code Review Rules
+# Defines checks and thresholds for JS/TS code analysis
+
+version: "1.0"
+language: javascript
+
+# Security Rules
+security:
+  - id: SEC001
+    name: hardcoded_secrets
+    description: "Detect hardcoded passwords, API keys, tokens"
+    severity: CRITICAL
+    patterns:
+      - "apiKey\\s*[=:]\\s*['\"][^'\"]+['\"]"
+      - "password\\s*[=:]\\s*['\"][^'\"]+['\"]"
+      - "secret\\s*[=:]\\s*['\"][^'\"]+['\"]"
+      - "token\\s*[=:]\\s*['\"][^'\"]+['\"]"
+      - "AWS_"
+      
+  - id: SEC002
+    name: xss_vulnerability
+    description: "Detect potential XSS vulnerabilities"
+    severity: CRITICAL
+    patterns:
+      - "innerHTML\\s*="
+      - "outerHTML\\s*="
+      - "document\\.write\\s*\\("
+      - "\\$\\(.*\\)\\.html\\s*\\("
+      - "dangerouslySetInnerHTML"
+      
+  - id: SEC003
+    name: sql_injection
+    description: "Detect potential SQL injection"
+    severity: CRITICAL
+    patterns:
+      - "query\\s*\\(\\s*[`'\"].*\\$\\{"
+      - "query\\s*\\(.*\\+"
+      - "execute\\s*\\(.*\\+"
+      
+  - id: SEC004
+    name: command_injection
+    description: "Detect potential command injection"
+    severity: CRITICAL
+    patterns:
+      - "exec\\s*\\("
+      - "execSync\\s*\\("
+      - "spawn\\s*\\([^,]*\\+[^,]*"
+      - "eval\\s*\\("
+      - "Function\\s*\\("
+      
+  - id: SEC005
+    name: insecure_randomness
+    description: "Use of Math.random() for security"
+    severity: HIGH
+    patterns:
+      - "Math\\.random\\s*\\("
+      
+  - id: SEC006
+    name: prototype_pollution
+    description: "Potential prototype pollution"
+    severity: HIGH
+    patterns:
+      - "__proto__"
+      - "constructor\\s*\\["
+      - "prototype\\s*\\["
+
+# Quality Rules
+quality:
+  - id: QUA001
+    name: function_too_long
+    description: "Function exceeds maximum length"
+    severity: MEDIUM
+    threshold: 50
+    unit: lines
+    
+  - id: QUA002
+    name: high_complexity
+    description: "Function has high cyclomatic complexity"
+    severity: MEDIUM
+    threshold: 10
+    unit: complexity
+    
+  - id: QUA003
+    name: too_many_arguments
+    description: "Function has too many parameters"
+    severity: LOW
+    threshold: 5
+    unit: count
+    
+  - id: QUA004
+    name: deep_nesting
+    description: "Code has deep nesting levels"
+    severity: MEDIUM
+    threshold: 4
+    unit: depth
+    
+  - id: QUA005
+    name: callback_hell
+    description: "Excessive callback nesting"
+    severity: MEDIUM
+    threshold: 3
+    unit: depth
+
+# Best Practices Rules
+best_practices:
+  - id: BP001
+    name: console_statements
+    description: "Console statements in production code"
+    severity: LOW
+    patterns:
+      - "console\\.(log|debug|info|warn|error)"
+      
+  - id: BP002
+    name: debugger_statements
+    description: "Debugger statements in code"
+    severity: HIGH
+    patterns:
+      - "\\bdebugger\\b"
+      
+  - id: BP003
+    name: var_declaration
+    description: "Use of var instead of let/const"
+    severity: LOW
+    patterns:
+      - "\\bvar\\s+"
+      
+  - id: BP004
+    name: equality_operator
+    description: "Use of == instead of ==="
+    severity: MEDIUM
+    patterns:
+      - "[^!=]==[^=]"
+      - "[^!]=\\s*=[^=]"
+      
+  - id: BP005
+    name: missing_error_handling
+    description: "Async operations without error handling"
+    severity: MEDIUM
+    patterns:
+      - "\\.then\\s*\\([^)]+\\)(?!\\.catch)"
+      
+  - id: BP006
+    name: todo_fixme
+    description: "TODO or FIXME comments in code"
+    severity: LOW
+    patterns:
+      - "//.*TODO"
+      - "//.*FIXME"
+      - "/\\*.*TODO"
+      - "/\\*.*FIXME"
+
+# Maintainability Rules
+maintainability:
+  - id: MNT001
+    name: unused_imports
+    description: "Imported module not used"
+    severity: LOW
+    
+  - id: MNT002
+    name: unused_variables
+    description: "Variable defined but not used"
+    severity: LOW
+    
+  - id: MNT003
+    name: magic_numbers
+    description: "Magic numbers in code without constants"
+    severity: LOW
+    patterns:
+      - "(?<!\\w)\\d{3,}(?!\\w)"
+      
+  - id: MNT004
+    name: any_type_usage
+    description: "Use of 'any' type in TypeScript"
+    severity: LOW
+    patterns:
+      - ":\\s*any\\b"
+      - "<any>"
